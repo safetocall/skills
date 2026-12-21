@@ -25,6 +25,10 @@ Or copy `skills/safetocall/` into your agent's skills folder.
 
 Agents that act through the MetaMask `mm` CLI: [skills/safetocall/references/metamask-agent-wallet.md](skills/safetocall/references/metamask-agent-wallet.md) maps each `mm` operation to the address to check, and shows how the wallet pays per call over x402.
 
+## Coinbase Wallet MCP
+
+[skills/safetocall/plugins/safetocall.md](skills/safetocall/plugins/safetocall.md) follows the Wallet MCP custom-plugin format: run the check before `send_calls`, `swap` or an approval, and what to do with each verdict.
+
 ## Cost
 
 - Free key, no account: 100 checks a day (`POST https://safetocall.xyz/v1/keys/free`).
