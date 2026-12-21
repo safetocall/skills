@@ -1,6 +1,6 @@
 ---
 name: safetocall
-version: 0.2.0
+version: 0.3.0
 description: Use before an agent sends an EVM transaction (swap, approve, deposit, transfer to a contract or token) to a contract it does not know well or that changed recently. Read-only check with the SafeToCall API. Reports whether the code changed recently (for example a proxy upgrade), whether a timelock change is queued and when it can execute, and who can change the contract; for ERC-20 tokens also a simulated buy and sell with measured taxes and owner powers. Verdict no_flags_found, caution or stop, with not_checked[] and evidence links. Ethereum, Base, Arbitrum One, Optimism, Polygon, BNB Chain. Free key (100 checks a day, no account) or pay per call over x402. Not an audit.
 homepage: https://safetocall.xyz
 license: MIT
@@ -54,6 +54,10 @@ Run the check before the transaction (swap, approval or deposit) that touches th
 | `caution` | Show the `reason` and ask the user whether to go ahead; send after a clear yes, not before. |
 | `no_flags_found` | Continue as planned. This is not an audit: `not_checked[]` lists what was not looked at. |
 | malformed answer, timeout, `503` | No verdict: handle it like `caution` and ask the user. |
+
+## With MetaMask Agent Wallet
+
+Using the `mm` CLI? Run the check before `mm swap`, `mm bridge`, `mm earn supply`, a transfer to a contract, or a raw transaction, on the contract that command touches. The wallet can also pay for the check itself over x402. Step by step: [references/metamask-agent-wallet.md](references/metamask-agent-wallet.md).
 
 ## Reading the answer
 

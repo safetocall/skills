@@ -21,6 +21,10 @@ Or copy `skills/safetocall/` into your agent's skills folder.
 - `scripts/check.sh`: one GET with a 30 s timeout that validates the answer.
 - `references/`: the API, payment options and the answer fields.
 
+## MetaMask Agent Wallet
+
+Agents that act through the MetaMask `mm` CLI: [skills/safetocall/references/metamask-agent-wallet.md](skills/safetocall/references/metamask-agent-wallet.md) maps each `mm` operation to the address to check, and shows how the wallet pays per call over x402.
+
 ## Cost
 
 - Free key, no account: 100 checks a day (`POST https://safetocall.xyz/v1/keys/free`).
