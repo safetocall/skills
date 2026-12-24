@@ -29,6 +29,19 @@ Agents that act through the MetaMask `mm` CLI: [skills/safetocall/references/met
 
 [skills/safetocall/plugins/safetocall.md](skills/safetocall/plugins/safetocall.md) follows the Wallet MCP custom-plugin format: run the check before `send_calls`, `swap` or an approval, and what to do with each verdict.
 
+## Wallet connectors
+
+Three packages put the same check in front of a wallet's signature; source and limits:
+[safetocall/wallet-connectors](https://github.com/safetocall/wallet-connectors).
+
+| npm package | Works with |
+|---|---|
+| [`safetocall-wdk-middleware`](https://www.npmjs.com/package/safetocall-wdk-middleware) | Tether WDK (EVM accounts) |
+| [`safetocall-dynamic-review`](https://www.npmjs.com/package/safetocall-dynamic-review) | Dynamic Transaction Review (your webhook) |
+| [`safetocall-turnkey-coapprover`](https://www.npmjs.com/package/safetocall-turnkey-coapprover) | Turnkey consensus policies (a second approver with your own key) |
+
+They are not made, reviewed or endorsed by those vendors.
+
 ## Cost
 
 - Free key, no account: 100 checks a day (`POST https://safetocall.xyz/v1/keys/free`).
@@ -41,6 +54,6 @@ The skill tells the agent to ask the user before creating a key or paying.
 
 - Service and docs: https://safetocall.xyz
 - Machine-readable docs: https://safetocall.xyz/llms.txt
-- Signed answers can be checked for free: `GET https://safetocall.xyz/v1/verify`
+- Signed answers can be checked for free: `POST https://safetocall.xyz/v1/verify` with the whole answer
 
 MIT license.
