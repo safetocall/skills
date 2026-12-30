@@ -1,14 +1,14 @@
 ---
 name: safetocall
-version: 0.3.1
-description: Use before an agent sends an EVM transaction (swap, approve, deposit, transfer to a contract or token) to a contract it does not know well or that changed recently. Read-only check with the SafeToCall API. Reports whether the code changed recently (for example a proxy upgrade), whether a timelock change is queued and when it can execute, and who can change the contract; for ERC-20 tokens also a simulated buy and sell with measured taxes and owner powers. Verdict no_flags_found, caution or stop, with not_checked[] and evidence links. Ethereum, Base, Arbitrum One, Optimism, Polygon, BNB Chain. Free key (100 checks a day, no account) or pay per call over x402. Not an audit.
+version: 0.3.2
+description: Pre-transaction security check of an EVM contract or token before an AI agent swaps, approves, deposits or sends. Use when the contract is unfamiliar or changed recently, or when the user asks - is this token a honeypot or a rug pull, was this contract upgraded, who can change it, is a timelock change queued. Read-only SafeToCall API. Contracts and spenders - recent code change (proxy upgrade), queued timelock change and when it can execute, who controls it (single key, multisig, timelock). ERC-20 tokens - owner powers (mint, pause, blacklist) and, on Ethereum, Base and Arbitrum only, a simulated buy and sell with taxes. Verdict no_flags_found, caution or stop, with not_checked[] and evidence links. Ethereum, Base, Arbitrum One, Optimism, Polygon, BNB Chain, Robinhood Chain. Free key (100 checks a day, no account) or pay per call over x402. Not an audit.
 homepage: https://safetocall.xyz
 license: MIT
 ---
 
 # SafeToCall
 
-SafeToCall is an optional pre-send step for a contract or token you do not know well or that changed recently: was the contract upgraded recently, is a timelock change queued (and when it executes), who can change it, and for tokens a simulated buy/sell with taxes and owner powers. Read-only. One call. Free key or pay per call over x402.
+SafeToCall is an optional pre-send step for a contract or token you do not know well or that changed recently: was the contract upgraded recently, is a timelock change queued (and when it executes), who can change it, and for tokens owner powers and, on Ethereum, Base and Arbitrum only, a simulated buy/sell with taxes. Read-only. One call. Free key or pay per call over x402.
 
 What it is not: an audit, or a phishing or malware scanner. It complements address-reputation and transaction-simulation tools.
 
@@ -17,7 +17,7 @@ What it is not: an audit, or a phishing or malware scanner. It complements addre
 | Item | Value |
 | --- | --- |
 | Check | `GET https://safetocall.xyz/v1/contract/{chain_id}/{address}?days={1..365}` |
-| Chains | `1` Ethereum, `8453` Base, `42161` Arbitrum One, `10` Optimism, `137` Polygon, `56` BNB Chain |
+| Chains | `1` Ethereum, `8453` Base, `42161` Arbitrum One, `10` Optimism, `137` Polygon, `56` BNB Chain, `4663` Robinhood Chain |
 | Price | stated per call in the live `402` answer (an answer served from the cache costs less than a fresh check) |
 | Not charged | `400` (bad address or unsupported chain), `503` (chain data unavailable) |
 

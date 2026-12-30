@@ -18,7 +18,7 @@ Run it once, before the `mm` command that sends the transaction, on the contract
 
 A transfer to a plain wallet address (no code) is outside what SafeToCall checks; do not report it as checked.
 
-Supported chain ids: `1` Ethereum, `8453` Base, `42161` Arbitrum One, `10` Optimism, `137` Polygon, `56` BNB Chain. On other `mm` chains there is no SafeToCall answer: say so to the user instead of inventing one.
+Supported chain ids: `1` Ethereum, `8453` Base, `42161` Arbitrum One, `10` Optimism, `137` Polygon, `56` BNB Chain, `4663` Robinhood Chain. On other `mm` chains there is no SafeToCall answer: say so to the user instead of inventing one.
 
 ## Acting on the answer
 

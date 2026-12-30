@@ -24,7 +24,7 @@ risk: []
 
 SafeToCall answers one question about the contract a transaction is about to touch: did its code change recently, is a change queued in a timelock and when can it execute, who can change it, does it rely on code that no longer exists. For ERC-20 tokens it also simulates a buy and a sell and reports the measured taxes. The answer is signed and always lists what it did not check (`not_checked[]`).
 
-**Supported chains:** Ethereum `1`, Base `8453`, Arbitrum One `42161`, Optimism `10`, Polygon `137`, BNB Chain `56`. For any other chain there is no answer: tell the user so.
+**Supported chains:** Ethereum `1`, Base `8453`, Arbitrum One `42161`, Optimism `10`, Polygon `137`, BNB Chain `56`, Robinhood Chain `4663`. For any other chain there is no answer: tell the user so.
 
 ---
 
